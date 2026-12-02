@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kite Clash challenge</title>
+<meta name="description" content="Your friend challenged you in Kite Clash, the kite flying game with real patang pech. Can you cut their kite?">
+<meta property="og:title" content="Kite Clash: your friend challenged you to a pech!">
+<meta property="og:description" content="Real patang pech. Cut the kite, shout Bo Kata. Free on Google Play.">
+<meta property="og:image" content="https://vajragamesindia.github.io/c/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E4246B">
+<style>
+:root{--sky1:#FC8930;--sky2:#FCE2A9;--ink:#2B2D6E;--rani:#E4246B;--rani-deep:#AE1250;--card:#FFF8EC;--edge:#F0DDB6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2)) fixed;
+  padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left));display:flex;justify-content:center}
+main{width:100%;max-width:420px;background:var(--card);border:3px solid var(--edge);border-radius:28px;padding:24px 20px;text-align:center;box-shadow:0 10px 30px rgba(120,60,0,.18)}
+.brand{font-weight:800;letter-spacing:.08em;font-size:14px;color:var(--rani);margin:0}
+h1{font-size:28px;line-height:1.15;margin:8px 0 4px;overflow-wrap:anywhere}
+.score{font-size:76px;font-weight:900;line-height:1;color:var(--rani);margin:8px 0;overflow-wrap:anywhere}
+.score.word{font-size:46px;letter-spacing:.12em}
+.where{font-size:18px;font-weight:700;margin:0 0 18px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:14px 18px;font:800 21px "Trebuchet MS",system-ui,sans-serif;text-decoration:none;margin-top:10px}
+.go{background:var(--rani);color:#fff;box-shadow:0 5px 0 var(--rani-deep)}
+.get{background:transparent;color:var(--ink);border:2px solid var(--edge);font-size:18px}
+.small{font-size:14px;opacity:.8;margin:14px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">KITE CLASH</p>
+  <h1 id="who">Your friend challenged you!</h1>
+  <div class="score" id="score">BO KATA!</div>
+  <p class="where" id="where">Real patang pech on your phone.</p>
+  <a class="btn go" id="open" href="https://play.google.com/store/apps/details?id=com.vajragames.kiteclash">Play now</a>
+  <a class="btn get" id="get" href="https://play.google.com/store/apps/details?id=com.vajragames.kiteclash">Get Kite Clash free on Google Play</a>
+  <p class="small" id="small">Already have the game? The first button opens it. New here? Install it and your friend's challenge will be waiting inside.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  function clean(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f<>"'`\\]/g, '').trim().slice(0, n); }
+  function set(id, text) { document.getElementById(id).textContent = text; }
+  var name = clean(q.get('n'), 16), who = name || 'Your friend';
+  var t = clean(q.get('t'), 4) || (q.get('s') ? 'run' : '');
+  var worlds = { punjab: 'India', japan: 'Japan', brazil: 'Brazil', thailand: 'Thailand', malaysia: 'Malaysia', usa: 'USA', vietnam: 'Vietnam', china: 'China' };
+  var go = 'Play now';
+  if (t === 'p') {                                   // a pech challenge, or the result of one
+    var sc = /^\d-\d$/.test(q.get('sc') || '') ? q.get('sc').replace('-', ' – ') : '';
+    if (q.get('r') === '1') {
+      var won = q.get('w') === '1';
+      set('who', won ? who + ' beat your kite!' : who + ' wants a rematch!');
+      set('score', sc || 'BO KATA!');
+      set('where', 'Now fight ' + who + '’s kite yourself.');
+    } else {
+      set('who', who + ' challenged you to a pech!');
+      set('score', 'BO KATA!');
+      set('where', sc ? who + ' won ' + sc + '. Can you cut that kite?' : 'Can you cut ' + who + '’s kite?');
+    }
+    document.getElementById('score').className = 'score word';
+    go = 'Fight now';
+  } else if (t === 'r') {                            // a room for two friends
+    var code = clean(q.get('code'), 5).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    set('who', who + ' is waiting for you!');
+    set('score', code || 'ROOM'); document.getElementById('score').className = 'score word';
+    set('where', 'Join the room and fight kites, live.');
+    set('small', 'A room stays open for 30 minutes. New here? Install the game, then tap this link again.');
+    go = 'Join the room';
+  } else if (t === 'run') {                          // a score to beat in the kite run
+    var s = parseInt(q.get('s'), 10), w = worlds[q.get('w')] ? q.get('w') : '';
+    set('who', who + ' challenged you!');
+    if (s > 0 && s < 100000) { set('score', String(s)); set('where', (w ? 'in ' + worlds[w] + '. ' : '') + 'Can you beat it?'); }
+    go = 'Accept the challenge';
+  }
+  set('open', go);
+  // what the game needs travels three ways: in the app link, in the "open the game" button, and (for a new player)
+  // through Google Play, which hands it to the game after the install (the install referrer)
+  var keep = ['t', 'n', 's', 'w', 'k', 'a', 'sk', 'st', 'sc', 'f', 'r', 'code'], fwd = new URLSearchParams();
+  keep.forEach(function (k) { var v = q.get(k); if (v != null && v !== '') fwd.set(k, clean(v, 64)); });
+  var qs = fwd.toString();
+  var ref = 'utm_source=kc_share&utm_medium=whatsapp&utm_campaign=' + (t || 'link') + (qs ? '&' + qs : '');
+  var play = 'https://play.google.com/store/apps/details?id=com.vajragames.kiteclash&referrer=' + encodeURIComponent(ref);
+  document.getElementById('get').href = play;
+  document.getElementById('open').href = /Android/i.test(navigator.userAgent) && qs
+    ? 'intent://challenge?' + qs + '#Intent;scheme=kiteclash;package=com.vajragames.kiteclash;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
+    : play;
+})();
+</script>
+</body>
+</html>
