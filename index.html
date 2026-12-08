@@ -1,7 +1,54 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vajra Games</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#0B2560;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}
-a{color:#F2B705;font-weight:700}h1{font-size:40px;margin:0 0 8px}p{opacity:.9}</style></head>
-<body><main><h1>Vajra Games</h1><p>Makers of <b>Kite Clash</b>, a one-tap kite fighting game.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.vajragames.kiteclash">Get Kite Clash on Google Play</a></p></main></body></html>
+<meta name="description" content="Vajra Games makes Android apps and games: Kite Clash, KaalNetra and Lava Sling.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#0B2560;color:#fff;min-height:100vh;padding:40px 16px;text-align:center}
+main{max-width:1000px;margin:0 auto}
+h1{font-size:40px;margin:0 0 8px}
+.tag{opacity:.85;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(242,183,5,.35);border-radius:18px;padding:22px 18px;display:flex;flex-direction:column;align-items:center}
+.card img{width:120px;height:120px;border-radius:24px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.card h2{font-size:22px;margin:14px 0 6px}
+.card p{opacity:.9;margin:0 0 16px;line-height:1.45;flex:1}
+.btn{display:inline-block;background:#F2B705;color:#0B2560;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
+.soon{display:inline-block;border:1px solid #F2B705;color:#F2B705;font-weight:700;padding:9px 18px;border-radius:999px}
+.small{font-size:13px;margin-top:10px}
+.small a{color:#F2B705}
+footer{margin-top:40px;opacity:.75;font-size:14px}
+footer a{color:#F2B705}
+</style></head>
+<body><main>
+<h1>Vajra Games</h1>
+<p class="tag">Apps and games made in India.</p>
+<div class="grid">
+
+<div class="card">
+<img src="img/kiteclash.webp" alt="Kite Clash icon">
+<h2>Kite Clash</h2>
+<p>A one-tap kite fighting game.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.vajragames.kiteclash">Get it on Google Play</a>
+<div class="small"><a href="privacy-policy.html">Privacy policy</a></div>
+</div>
+
+<div class="card">
+<img src="img/kaalnetra.webp" alt="KaalNetra icon">
+<h2>KaalNetra</h2>
+<p>Kundli and Vedic astrology that works offline, in 13 Indian languages.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.vajragames.kaalnetra">Get it on Google Play</a>
+<div class="small"><a href="kaalnetra-privacy.html">Privacy policy</a></div>
+</div>
+
+<div class="card">
+<img src="img/lavasling.webp" alt="Lava Sling icon">
+<h2>Lava Sling</h2>
+<p>Sling yourself up the mountain before the lava catches you.</p>
+<span class="soon">Coming soon</span>
+<div class="small"><a href="Lava-Sling-privacy-policy.html">Privacy policy</a></div>
+</div>
+
+</div>
+<footer>Contact: <a href="mailto:vajragames.contact@gmail.com">vajragames.contact@gmail.com</a></footer>
+</main></body></html>
