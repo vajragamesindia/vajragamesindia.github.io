@@ -1,0 +1,11 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vajragames.kiteclash",
+      "sha256_cert_fingerprints":
+        ["44:E1:F4:5B:91:5D:C8:36:13:24:ED:2A:DF:3A:34:F3:C9:32:F8:35:1B:0D:40:A8:5A:6D:4A:AE:C7:C1:6C:88"]
+    }
+  }
+]
